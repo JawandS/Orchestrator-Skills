@@ -30,6 +30,9 @@ On macOS or Linux, run this from the root of your project. It stops if either sk
   git clone --depth 1 https://github.com/JawandS/Orchestrator-Skills.git "$tmp/source"
   mkdir -p "$dest"
   cp -R "$tmp/source/skills/orchestrator" "$tmp/source/skills/dev-agent" "$dest/"
+  for name in orchestrator dev-agent; do
+    cp "$tmp/source/LICENSE" "$dest/$name/LICENSE"
+  done
 )
 ```
 
@@ -78,3 +81,7 @@ Only the backlog feeds the developer. When it empties, the orchestrator checks f
 ## Before you allow releases
 
 Tell the developer which branch to use, which checks are required, who can publish and how to verify a live version. Start with local work if those decisions are still open. The same workflow works for a library, a command-line tool or a deployed service.
+
+## License
+
+[MIT](LICENSE). Keep the license with any copies you share. The install command includes it in each skill folder.
