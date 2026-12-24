@@ -9,11 +9,14 @@ The two skills share a work queue. You decide what enters it and how far the dev
 | [Orchestrator](skills/orchestrator/SKILL.md) | Turns feedback into small batches of approved work, keeps track of decisions and brings you the next question. |
 | [Dev Agent](skills/dev-agent/SKILL.md) | Takes a batch through implementation, testing and the release steps your project allows. Reports what you can actually try. |
 
-## Try it in your project
+## Install
 
-Copy the two folders under [skills](skills) into your project's `.agents/skills/` directory. If you already have a skill with the same name, compare them before replacing anything.
+Copy both [skill folders](skills) into your project's `.agents/skills/` directory. Keep a copy of the [MIT license](LICENSE) with each skill.
 
-On macOS or Linux, run this from the root of your project. It stops if either skill is already installed.
+<details>
+<summary>Install with a terminal on macOS or Linux</summary>
+
+Run from your project root. The command stops if either skill already exists.
 
 ```sh
 (
@@ -36,52 +39,24 @@ On macOS or Linux, run this from the root of your project. It stops if either sk
 )
 ```
 
-The skills work on their own. For automatic role guidance, merge the relevant sections of [AGENTS.md](AGENTS.md) into your existing project instructions. Keep your own build commands, review requirements and release permissions there.
+</details>
 
-Open two fresh Codex sessions in the same project. Give the first one this prompt.
+Optionally, merge the role guidance in [AGENTS.md](AGENTS.md) into your project instructions.
 
-```text
-Use $orchestrator. Read our project instructions and current work.
-I want users to be able to export their filtered view as CSV.
-Approve a local prototype only. Prepare a handoff for my developer.
-```
+## Start two Codex sessions in the same project
 
-In the second session, paste the handoff after this prompt.
+**1. Plan with the orchestrator**
 
 ```text
-Use $dev-agent. Check this handoff against the current queue.
-Complete the approved work and return a short verification report
-for the orchestrator. Stop at the agreed delivery boundary.
+Use $orchestrator. Get familiar with this project and ask what I want
+to work on. Once I approve a task, prepare a handoff for the developer.
 ```
 
-Bring the report back to the first session. If your environment supports messaging between agents, you can authorize them to exchange handoffs directly. Installing these files alone starts no background jobs. In separate checkouts, share the queue through a tracker or a branch both sessions can read.
+**2. Paste the handoff into the developer session with this prompt**
 
-## What a round trip looks like
+```text
+Use $dev-agent. Verify the task is still approved, implement it locally
+and test it. Report what changed and how I can try it. Don't deploy.
+```
 
-Suppose you add, “Maybe PDF later, too.” Here's what should happen.
-
-1. **The orchestrator** records one batch, `CSV-1`. Export only visible rows in their current order. Verify commas, quotes and an empty result. Keep the prototype local. PDF stays in the conversation.
-2. **The developer** returns a preview or local steps, the checks that passed, and any gaps. Imagine they discover an empty export contains just the column names.
-3. **The orchestrator** asks, “I recommend keeping the headers so the file is still usable as a template. Is that what you want?” You can settle that question without approving deployment.
-
-If you change your mind mid-build, tell the orchestrator. It should relay a stop immediately and tell you if it couldn't reach the developer.
-
-## Where decisions live
-
-Use your existing tracker or let the agents create these files as needed.
-
-| File | Example entry |
-| --- | --- |
-| `BACKLOG.md` | **CSV-1** · Local prototype. Export filtered rows in display order. Check quoting and empty results. |
-| `TODO.md` | **CSV-1** · Should an empty export keep column headers? Try the local preview with no matching rows. |
-| `FUTURE.md` | **CSV-2** · Revisit scheduled exports when background jobs are available. |
-
-Only the backlog feeds the developer. When it empties, the orchestrator checks for decisions you still need to make. If there are none, both agents can stop.
-
-## Before you allow releases
-
-Tell the developer which branch to use, which checks are required, who can publish and how to verify a live version. Start with local work if those decisions are still open. The same workflow works for a library, a command-line tool or a deployed service.
-
-## License
-
-[MIT](LICENSE). Keep the license with any copies you share. The install command includes it in each skill folder.
+Bring the report back to the orchestrator to review what's ready and decide what comes next.
