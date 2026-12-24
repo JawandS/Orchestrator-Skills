@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orchestrator"
+  short_description: "Turn decisions into approved work and close the loop"
+  default_prompt: "Use $orchestrator to review our queue and recommend the next owner decision."

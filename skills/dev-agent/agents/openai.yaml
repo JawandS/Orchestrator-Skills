@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dev Agent"
+  short_description: "Deliver approved work and report verified outcomes"
+  default_prompt: "Use $dev-agent to take the next approved batch through verification and handoff."
